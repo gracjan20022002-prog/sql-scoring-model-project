@@ -13,7 +13,7 @@ The transformation logic focuses on refining raw data from the Bronze layer thro
 The schema comprises the following optimized tables:
 - silver.companies_info: Master data for companies with standardized naming conventions.
 - silver.fin_reports: Financial data with parsed dates and validated numeric fields.
-- silver.key_metrics: Daily market metrics cleaned of "orphan" records and non-calendar dates.
+- silver.key_metrics: Quarterly market metrics cleaned of "orphan" records and non-calendar dates.
 =====================================================================================================================================
 */
 IF OBJECT_ID ('silver.companies_info', 'U') IS NOT NULL

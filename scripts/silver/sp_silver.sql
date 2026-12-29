@@ -70,7 +70,6 @@ BEGIN
 	INSERT INTO silver.fin_reports (
     company_id,
     fiscal_period,
-    fiscal_eoq,
     revenue_pln_mln,
     net_income_pln_mln,
     ebitda_pln_mln,
@@ -78,12 +77,11 @@ BEGIN
     )
 	SELECT 
 	company_id,
-	fiscal_period,
 	CASE WHEN fiscal_period LIKE 'I Q%' THEN CONCAT(RIGHT(fiscal_period, 4),'-03-31')
 		 WHEN fiscal_period LIKE 'II Q%' THEN CONCAT(RIGHT(fiscal_period, 4),'-06-30')
 		 WHEN fiscal_period LIKE 'III Q%' THEN CONCAT(RIGHT(fiscal_period, 4),'-09-30')
 		 WHEN fiscal_period LIKE 'IV Q%' THEN CONCAT(RIGHT(fiscal_period, 4),'-12-31')
-	END fiscal_eoq,
+	END fiscal_period,
 	ISNULL(revenue_pln_mln, 0) AS revenue_pln_mln,
 	net_income_pln_mln,
 	ebitda_pln_mln,
@@ -116,9 +114,9 @@ BEGIN
 	FROM bronze.key_metrics;
 	DELETE FROM silver.key_metrics
 	WHERE fiscal_period NOT IN ( 
-	SELECT DISTINCT fiscal_eoq
+	SELECT DISTINCT fiscal_period
 	FROM silver.fin_reports
-	WHERE fiscal_eoq IS NOT NULL
+	WHERE fiscal_period IS NOT NULL
 	);
 	SET @end_time = GETDATE();
 		PRINT '>>> silver.key_metrics Load Duration: ' + CAST (DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';

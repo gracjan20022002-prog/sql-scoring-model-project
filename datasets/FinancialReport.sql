@@ -101,4 +101,11 @@ SELECT
     net_income_pln_mln,
     COALESCE(CAST(last_q_net_inc AS NVARCHAR(50)), 'n/a') AS last_q_net_inc,
     COALESCE(CAST(net_inc_change AS NVARCHAR(50)), 'n/a') AS net_inc_change,
-    CASE WHEN last_q_net_inc IS NULL THEN 'n/a
+    CASE WHEN last_q_net_inc IS NULL THEN 'n/a'
+        ELSE CONCAT(CAST((net_income_pln_mln - last_q_net_inc)/ NULLIF(ABS(last_q_net_inc), 0) * 100 AS DECIMAL(10,2)), '%')
+    END AS net_inc_change_pct,
+    net_profit_margin,
+    ebitda_pln_mln,
+    ebitda_margin,
+    ebit_pln_mln
+FROM cust_cte;

@@ -56,7 +56,7 @@ BEGIN
 		TRUNCATE TABLE bronze.fin_reports;
 
 		BULK INSERT bronze.fin_reports
-		FROM 'C:\Users\gracj\OneDrive\Dokumenty\SQL Server Management Studio 22\Templates\sql_scoringmodel_project\datasets\csv-files\sm_financials.csv'
+		FROM 'C:\sql-scoring-model-project\docs\sm_financials.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -72,7 +72,7 @@ BEGIN
 		TRUNCATE TABLE bronze.key_metrics;
 
 		BULK INSERT bronze.key_metrics
-		FROM 'C:\Users\gracj\OneDrive\Dokumenty\SQL Server Management Studio 22\Templates\sql_scoringmodel_project\datasets\csv-files\sm_metrics.csv'
+		FROM 'C:\sql-scoring-model-project\docs\sm_metrics.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',

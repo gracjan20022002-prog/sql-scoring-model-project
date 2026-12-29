@@ -36,15 +36,15 @@ It consists of fact tables and dimension tables which contain specific business 
 | `ebit_pln_mln` | `DECIMAL` | | EBIT (Operating Income) in million PLN. |
 
 #### `[gold].[fact_stockprice]`
-**Type:** Fact Table (Daily)
-**Description:** Contains historical daily stock market quotations.
+**Type:** Fact Table (Quarterly)
+**Description:** Contains stock prices for each quarter: open, min, max and close.
 
 | Column Name | Data Type | Key | Description |
 | :--- | :--- | :--- | :--- |
 | `stockprice_key` | `BIGINT` | **PK** | Surrogate key for the fact table (generated via `ROW_NUMBER`). |
 | `company_id` | `INT` | **FK** | Foreign Key linking to `dim_company`. |
-| `fiscal_period` | `DATE` | | The specific trading date (Session Date). |
-| `stock_price_open` | `DECIMAL` | | Opening price of the stock. |
-| `stock_price_min` | `DECIMAL` | | Minimum price recorded during the day. |
-| `stock_price_max` | `DECIMAL` | | Maximum price recorded during the day. |
-| `stock_price_close` | `DECIMAL` | | Closing price of the stock (final). |
+| `fiscal_period` | `DATE` | | The fiscal quarter end date (e.g., '2022-03-31'). |
+| `stock_price_open` | `DECIMAL` | | Opening price of the quarter. |
+| `stock_price_min` | `DECIMAL` | | Minimum price recorded during the quarter. |
+| `stock_price_max` | `DECIMAL` | | Maximum price recorded during the quarter. |
+| `stock_price_close` | `DECIMAL` | | Closing price of the quarter. |

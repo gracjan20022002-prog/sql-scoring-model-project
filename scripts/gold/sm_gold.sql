@@ -8,12 +8,12 @@ The transformation logic focuses on preparing data for consumption through:
 - Dimensional Modeling: Structuring data into Dimensions (Descriptive) and Facts (Quantitative).
 - Surrogate Key Generation: Creating unique identifiers ('result_key', 'stockprice_key') using ROW_NUMBER() logic.
 - Data Integration: Joining normalized Silver tables to form comprehensive views for reporting tools.
-- Granularity Control: Separating quarterly financial results from daily stock market fluctuations.
+- Granularity Control: Separating quarterly financial results from quarterly stock market fluctuations.
 
 The schema comprises the following reporting views:
 - gold.dim_company: A centralized dimension containing static company attributes (Sector, Industry).
 - gold.fact_results: Quarterly financial performance facts linked to company dimensions.
-- gold.fact_stockprice: Daily stock market facts (OHLC) linked to company dimensions.
+- gold.fact_stockprice: Quarterly stock market facts (OHLC) linked to company dimensions.
 =====================================================================================================================================
 */
 -- Create Dimension: Company
@@ -26,6 +26,7 @@ company_name,
 sector,
 industry
 FROM silver.companies_info
+GO
 
 -- Create Fact Table: Quarterly Financial Results
 -- Source: silver.companies_info + silver.fin_reports
@@ -41,8 +42,9 @@ fr.ebit_pln_mln
 FROM silver.companies_info AS ci
 LEFT JOIN silver.fin_reports AS fr
 ON ci.company_id = fr.company_id
+GO
 
--- Create Fact Table: Daily Stock Prices
+-- Create Fact Table: Quarterly Stock Prices
 -- Source: silver.companies_info + silver.key_metrics
 CREATE VIEW gold.fact_stockprice AS
 SELECT 
@@ -56,6 +58,7 @@ km.stock_price_close
 FROM silver.companies_info AS ci
 LEFT JOIN silver.key_metrics AS km
 ON ci.company_id = km.company_id;
+GO
 
 /*
 =====================================================================================================================================

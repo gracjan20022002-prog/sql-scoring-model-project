@@ -1,4 +1,4 @@
-company_id,fiscal_period,stock_price_open,stock_price_min,stock_price_max,stock_price_close
+company_id,fiscal_period,stock_price_open,stock_price_max,stock_price_min,stock_price_close
 1,2022-03-31,26.1541,31.6968,23.2498,26.5047
 1,2022-06-30,26.5047,27.4812,21.3898,22.7847
 1,2022-09-30,22.7382,26.8767,20.9247,25.9002
